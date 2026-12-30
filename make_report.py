@@ -18,8 +18,15 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate,
 
 R = json.loads(Path("output/results.json").read_text())
 CH = Path("output/charts")
-pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DejaVu-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+def _find_font(linux_path, mpl_name):
+    p = Path(linux_path)
+    if p.exists():
+        return str(p)
+    import matplotlib
+    return str(Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf" / mpl_name)
+
+pdfmetrics.registerFont(TTFont("DejaVu", _find_font("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "DejaVuSans.ttf")))
+pdfmetrics.registerFont(TTFont("DejaVu-Bold", _find_font("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf")))
 pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold")
 
 NAVY = colors.HexColor("#14335c"); TEAL = colors.HexColor("#0e7c7b")
