@@ -1,0 +1,7 @@
+﻿data/
+*.zip
+*.csv
+output/charts/
+output/NicolasSetsky_Round1.pdf
+__pycache__/
+.venv/

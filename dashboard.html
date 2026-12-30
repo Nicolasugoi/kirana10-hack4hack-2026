@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirana10 — Hack4Hack Round 1 Dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fa;color:#14335c}
+header{background:#14335c;color:#fff;padding:20px 28px}
+h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.85;font-size:13px}
+main{max-width:1080px;margin:0 auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px #0001}
+.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;color:#567}
+.neg{color:#c0392b}.pos{color:#0e7c7b}
+section{background:#fff;border-radius:10px;padding:18px;margin-top:16px;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 6px;font-size:16px} p{font-size:13.5px;line-height:1.55;color:#234}
+select{padding:6px;border-radius:6px;border:1px solid #b9c6d4}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th,td{border:1px solid #d5dee8;padding:6px 8px;text-align:right}
+th{background:#14335c;color:#fff}td:first-child,th:first-child{text-align:left}
+canvas{width:100%;height:280px}
+footer{font-size:12px;color:#678;padding:16px 28px}
+</style></head><body>
+<header><h1>Kirana10: growing fast, losing money on every order</h1>
+<p>Hack4Hack Analytics Challenge 2026 · Round 1 · Clean data, IST · Fictional/synthetic data</p></header>
+<main>
+<div class="kpis">
+<div class="kpi"><span>Clean delivered GMV Nov</span><b>₹3.53 cr</b><span>+81.6% vs Apr (dashboard +81%, level +5% overstated)</span></div>
+<div class="kpi"><span>CM / order Sep → Nov</span><b class="neg">₹18.13 → −₹69.92</b><span>Discount explains −₹81.23 of −₹88.05</span></div>
+<div class="kpi"><span>Refund ring (Hyderabad)</span><b class="neg">₹20.6 lakh</b><span>126 accounts · 9 devices · 4 riders</span></div>
+<div class="kpi"><span>App v5.0 within-city</span><b class="pos">+0.736 pp</b><span>Better in every city — do not roll back</span></div>
+<div class="kpi"><span>Store B03 late (Nov)</span><b class="neg">68.6%</b><span>Broken since week of 7 Sep; others ≤6.7%</span></div>
+<div class="kpi"><span>Influencer CAC (Oct)</span><b class="neg">₹3,711</b><span>32× referral (₹116), same customer quality</span></div>
+</div>
+
+<section><h2>Monthly explorer</h2>
+<p>Pick a metric. Clean delivered orders only; dashboard GMV counts cancelled, duplicate and test rows.</p>
+<select id="metric">
+<option value="cm">CM per order (₹)</option>
+<option value="orders">Clean delivered orders</option>
+<option value="gmv">Clean GMV (₹ crore)</option>
+<option value="discount">Discount per order (₹)</option>
+<option value="refunds">Refunds per order (₹)</option>
+<option value="late">Late share (%)</option>
+</select>
+<canvas id="chart" width="1000" height="280"></canvas>
+<div id="tbl"></div>
+</section>
+
+<section><h2>Margin bridge Sep → Nov (₹/order, sums to −88.05)</h2>
+<table><tr><th>Component</th><th>Sep</th><th>Nov</th><th>Change</th></tr>
+<tr><td>GMV</td><td>430.54</td><td>396.10</td><td>−34.44</td></tr>
+<tr><td>Discount</td><td>−15.69</td><td>−96.91</td><td><b>−81.23</b></td></tr>
+<tr><td>Delivery fee</td><td>2.43</td><td>1.94</td><td>−0.49</td></tr>
+<tr><td>COGS</td><td>−327.21</td><td>−301.04</td><td>+26.17</td></tr>
+<tr><td>Rider</td><td>−47.80</td><td>−49.24</td><td>−1.44</td></tr>
+<tr><td>Packaging</td><td>−6.00</td><td>−6.00</td><td>0.00</td></tr>
+<tr><td>Gateway</td><td>−6.20</td><td>−4.48</td><td>+1.72</td></tr>
+<tr><td>Refunds</td><td>−11.95</td><td>−10.29</td><td>+1.66</td></tr>
+<tr><td><b>CM</b></td><td><b>18.13</b></td><td><b>−69.92</b></td><td><b>−88.05</b></td></tr></table>
+</section>
+
+<section><h2>90-day plan</h2>
+<p>1. End/re-cap FEST50 (+₹49–73L CM/mo) · 2. Freeze refund ring (+~₹6.6L CM/mo) ·
+3. Stop influencer (+₹3.6–9.6L opex below CM), cap WELCOME100 (+~₹5.2L CM) · 4. Fix B03 staffing (~170–180 customers/mo protected) ·
+5. Finish v5.0 rollout after margin fix (~4,200 extra orders/mo rescaled to orders.csv; +~₹1.0L CM/mo at CM +₹25, −~₹2.9L at Nov CM).</p>
+</section>
+</main>
+<footer>Reproduced by analysis.py from the raw CSVs. See README.md.</footer>
+<script>
+const M=["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+const D={
+cm:[29.78,28.29,26.62,25.71,23.19,18.13,-74.19,-69.92],
+orders:[45572,45627,46042,50518,55624,58386,82858,89033],
+gmv:[1.94,1.94,1.95,2.15,2.38,2.51,3.25,3.53],
+discount:[12.14,13.71,14.79,15.30,15.67,15.69,98.64,96.91],
+refunds:[3.13,3.06,3.23,3.33,6.85,11.95,11.72,10.29],
+late:[2.92,3.06,3.08,5.40,3.11,4.94,8.31,7.93]};
+function draw(){
+ const k=document.getElementById('metric').value, v=D[k];
+ const c=document.getElementById('chart'), x=c.getContext('2d');
+ x.clearRect(0,0,c.width,c.height);
+ const mx=Math.max(...v,0), mn=Math.min(...v,0), H=220, base=30+H*mx/(mx-mn||1);
+ x.strokeStyle='#999';x.beginPath();x.moveTo(40,base);x.lineTo(980,base);x.stroke();
+ v.forEach((val,i)=>{
+   const h=H*Math.abs(val)/(mx-mn||1), bx=70+i*115;
+   x.fillStyle=val<0?'#c0392b':'#14335c';
+   x.fillRect(bx, val<0?base:base-h, 70, h);
+   x.fillStyle='#234';x.font='13px system-ui';x.textAlign='center';
+   x.fillText(val.toLocaleString(), bx+35, val<0?base+h+16:base-h-6);
+   x.fillText(M[i], bx+35, 272);
+ });
+ document.getElementById('tbl').innerHTML='<table><tr><th>Month</th>'+M.map(m=>'<th>'+m+'</th>').join('')+
+ '</tr><tr><td>Value</td>'+v.map(val=>'<td>'+val.toLocaleString()+'</td>').join('')+'</tr></table>';
+}
+document.getElementById('metric').addEventListener('change',draw);draw();
+</script></body></html>
