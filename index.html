@@ -79,7 +79,7 @@ function draw(){
  const k=document.getElementById('metric').value, v=D[k];
  const c=document.getElementById('chart'), x=c.getContext('2d');
  x.clearRect(0,0,c.width,c.height);
- const mx=Math.max(...v,0), mn=Math.min(...v,0), H=220, base=30+H*mx/(mx-mn||1);
+ const mx=Math.max(...v,0), mn=Math.min(...v,0), H=195, base=28+H*mx/(mx-mn||1);
  x.strokeStyle='#999';x.beginPath();x.moveTo(40,base);x.lineTo(980,base);x.stroke();
  v.forEach((val,i)=>{
    const h=H*Math.abs(val)/(mx-mn||1), bx=70+i*115;
@@ -87,7 +87,7 @@ function draw(){
    x.fillRect(bx, val<0?base:base-h, 70, h);
    x.fillStyle='#234';x.font='13px system-ui';x.textAlign='center';
    x.fillText(val.toLocaleString(), bx+35, val<0?base+h+16:base-h-6);
-   x.fillText(M[i], bx+35, 272);
+   x.fillText(M[i], bx+35, 268);
  });
  document.getElementById('tbl').innerHTML='<table><tr><th>Month</th>'+M.map(m=>'<th>'+m+'</th>').join('')+
  '</tr><tr><td>Value</td>'+v.map(val=>'<td>'+val.toLocaleString()+'</td>').join('')+'</tr></table>';

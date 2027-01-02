@@ -1,7 +1,14 @@
-# Hack4Hack Analytics Challenge 2026 — Round 1 (Kirana10)
+# Kirana10 — Why Growth Stopped Paying (Hack4Hack Analytics Challenge 2026)
 
-Solo entry: Nicolas Setsky. Kirana10 data is fictional/synthetic, generated
-for this challenge. No external data used.
+Solo competition case study by **Nicolas Setsky** (Round 1, December 2026). Kirana10 is a fictional quick-commerce dataset generated for the challenge; no external data was used and the raw CSVs are excluded from this public repository per competition rules.
+
+**[Live Dashboard](https://nicolasugoi.github.io/kirana10-hack4hack-2026/)** · **[Board Report (PDF)](output/NicolasSetsky_Round1.pdf)** · **[Notion Case Study](https://app.notion.com/p/Kirana10-Why-Growth-Stopped-Paying-Hack4Hack-2026-446c7c48c66681e1acb2e7cc8f14c7e2)**
+
+## Executive summary
+
+Clean delivered GMV grew **₹1.94 cr (Apr) → ₹3.53 cr (Nov), +81.6%**, on **473,660** total clean delivered orders across 7 cities. Yet contribution margin (CM) collapsed from **+₹18.13/order (Sep)** to **−₹69.92/order (Nov)** — losing **₹62.3 lakh** in November alone. The flat **₹150 FEST50** discount explains **−₹81.23** of the **−₹88.05** Sep → Nov swing (67.31% of redemptions came from existing customers). Separate diagnostic checks uncovered a **₹20.6 lakh** Hyderabad refund ring (126 accounts, 9 devices, 4 riders), a single broken store (**B03**, 68.6% late in Nov), **+0.736 pp** within-city conversion lift for app **v5.0** (Simpson's paradox behind the headline drop), and **₹3,711** October influencer CAC (32× referral) with no measurable organic halo.
+
+![September to November Contribution Margin Bridge](assets/bridge.png)
 
 ## Reproduce Part A
 
@@ -9,16 +16,16 @@ Place the six raw CSVs from `Kirana10_Round1_Dataset.zip` in
 `data/Kirana10_Round1_Dataset/` (or pass the folder path), then:
 
 ```bash
-pip install pandas numpy
+pip install pandas numpy matplotlib reportlab pillow
 python analysis.py                 # prints Part A, writes output/results.json
 python make_charts.py              # charts -> output/charts/
-pip install reportlab pillow
 python make_report.py              # -> output/NicolasSetsky_Round1.pdf
 ```
 
 `analysis.py` is the single source of truth: it cleans the data, computes all
 ten Part A answers and every Part B metric, and writes `output/results.json`.
-Charts and the PDF read only that JSON.
+Charts and the PDF read only that JSON; the standalone HTML dashboard mirrors
+those verified figures with zero backend dependencies.
 
 ## Cleaning rules
 
@@ -54,4 +61,5 @@ Charts and the PDF read only that JSON.
 - `make_report.py` — answer sheet + board report PDF
 - `output/results.json` — all computed metrics
 - `output/NicolasSetsky_Round1.pdf` — submission PDF (page 1 = answer sheet)
-- `dashboard.html` — standalone interactive dashboard (bonus, needs hosting)
+- `assets/bridge.png` — margin bridge chart preview for README
+- `dashboard.html` / `index.html` — standalone interactive dashboard, hosted live on [GitHub Pages](https://nicolasugoi.github.io/kirana10-hack4hack-2026/)
